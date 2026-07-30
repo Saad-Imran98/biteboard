@@ -1,0 +1,31 @@
+{
+  "name": "biteboard",
+  "version": "1.0.0",
+  "description": "BiteBoard - Intelligent Weekly Food Consumption & Nutrition Tracker with MCP Server and UK Supermarket API Integration",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/test.js"
+  },
+  "keywords": [
+    "nutrition",
+    "mcp",
+    "openfoodfacts",
+    "tesco",
+    "meal-tracker",
+    "openclaw"
+  ],
+  "author": "Saad Imran",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.10.0"
+  }
+}

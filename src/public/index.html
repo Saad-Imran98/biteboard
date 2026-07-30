@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiteBoard — Intelligent Nutrition & Meal Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">🥗</div>
+        <div>
+          <h1>BiteBoard</h1>
+          <p class="subtitle">AI-Powered Nutrition & Meal Intelligence</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="triggerEmailBtn" class="btn btn-secondary">
+          <span>📧</span> Send Weekly Email
+        </button>
+        <button id="openSettingsBtn" class="btn btn-icon" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Top KPI Summary Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card glass">
+        <span class="kpi-label">Log Completeness</span>
+        <div class="kpi-value" id="completenessVal">--%</div>
+        <div class="kpi-sub" id="completenessSub">0 / 7 Days Logged</div>
+      </div>
+
+      <div class="kpi-card glass kpi-grade">
+        <span class="kpi-label">Health Grade</span>
+        <div class="kpi-value grade-badge" id="gradeVal">--</div>
+        <div class="kpi-sub" id="gradeSub">Based on Quality & Balance</div>
+      </div>
+
+      <div class="kpi-card glass">
+        <span class="kpi-label">Average Daily Calories</span>
+        <div class="kpi-value" id="avgCalVal">--</div>
+        <div class="kpi-sub" id="avgCalSub">Target: 2,600 kcal</div>
+      </div>
+
+      <div class="kpi-card glass">
+        <span class="kpi-label">Plant Diversity Score</span>
+        <div class="kpi-value" id="plantScoreVal">-- <span class="unit">/ 30</span></div>
+        <div class="kpi-sub">Unique Plant Foods (Gut Health)</div>
+      </div>
+    </section>
+
+    <!-- Macro Breakdown Card -->
+    <section class="macro-section glass">
+      <div class="macro-header">
+        <h3>Weekly Macro Distribution</h3>
+        <span class="macro-subtitle">Caloric Energy Ratio</span>
+      </div>
+
+      <div class="macro-bar-container">
+        <div id="barCarbs" class="macro-bar bar-carbs" style="width: 33%">Carbs</div>
+        <div id="barProtein" class="macro-bar bar-protein" style="width: 33%">Protein</div>
+        <div id="barFat" class="macro-bar bar-fat" style="width: 34%">Fat</div>
+      </div>
+
+      <div class="macro-legend">
+        <div class="legend-item"><span class="dot dot-carbs"></span>Carbs: <strong id="carbsGrams">0g</strong> (<span id="carbsPct">0%</span>)</div>
+        <div class="legend-item"><span class="dot dot-protein"></span>Protein: <strong id="proteinGrams">0g</strong> (<span id="proteinPct">0%</span>)</div>
+        <div class="legend-item"><span class="dot dot-fat"></span>Fat: <strong id="fatGrams">0g</strong> (<span id="fatPct">0%</span>)</div>
+        <div class="legend-item"><span class="dot dot-fiber"></span>Fiber Avg: <strong id="fiberGrams">0g</strong></div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="meals">🥗 Meal Directory</button>
+      <button class="tab-btn" data-tab="recommendations">💡 Smart Suggestions</button>
+      <button class="tab-btn" data-tab="shopping">🛒 Shopping List</button>
+      <button class="tab-btn" data-tab="uklookup">🇬🇧 UK Supermarket Lookup</button>
+    </nav>
+
+    <!-- Tab 1: Meal Directory -->
+    <section id="tab-meals" class="tab-content active">
+      <!-- Quick Add Form -->
+      <div class="card glass add-meal-card">
+        <h3>Log New Meal</h3>
+        <form id="addMealForm" class="meal-form">
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Date</label>
+              <input type="date" id="mealDate" required>
+            </div>
+            <div class="form-group flex-1">
+              <label>Meal Type</label>
+              <select id="mealType">
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner" selected>Dinner</option>
+                <option value="Snack">Snack</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Meal Description / Item (e.g. "Tesco stir fry pepper veggies packet" or "150g grilled salmon")</label>
+            <input type="text" id="mealDesc" placeholder="Enter food or UK supermarket item..." required>
+          </div>
+          <div class="form-row">
+            <div class="form-group flex-1">
+              <label>Calories (Optional)</label>
+              <input type="number" id="mealCal" placeholder="Auto via OFF if empty">
+            </div>
+            <div class="form-group flex-1">
+              <label>Protein g</label>
+              <input type="number" id="mealProtein" step="0.1">
+            </div>
+            <div class="form-group flex-1">
+              <label>Carbs g</label>
+              <input type="number" id="mealCarbs" step="0.1">
+            </div>
+            <div class="form-group flex-1">
+              <label>Fat g</label>
+              <input type="number" id="mealFat" step="0.1">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">➕ Log Meal</button>
+        </form>
+      </div>
+
+      <!-- Meal Table -->
+      <div class="card glass">
+        <h3>Logged Meals</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Calories</th>
+                <th>Macros (P/C/F/Fib)</th>
+                <th>Flags</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="mealsTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Smart Suggestions -->
+    <section id="tab-recommendations" class="tab-content">
+      <div class="card glass">
+        <h3>💡 Smart Healthier Meal Recommendations</h3>
+        <p class="section-desc">Tailored to fill your missing protein, fiber, omega-3, and plant diversity gaps.</p>
+        <div id="recsContainer" class="recs-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Shopping List -->
+    <section id="tab-shopping" class="tab-content">
+      <div class="card glass">
+        <div class="shopping-header">
+          <div>
+            <h3>🛒 Smart Grocery Shopping List</h3>
+            <p class="section-desc">Categorized by supermarket aisle. Export directly to Apple Notes or Copy to Clipboard.</p>
+          </div>
+          <div class="export-btns">
+            <button id="copyClipboardBtn" class="btn btn-secondary">📋 Copy to Clipboard</button>
+            <button id="downloadNotesBtn" class="btn btn-primary">🍏 Download for Apple Notes</button>
+          </div>
+        </div>
+        <div id="shoppingContainer" class="shopping-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: UK Supermarket Lookup -->
+    <section id="tab-uklookup" class="tab-content">
+      <div class="card glass">
+        <h3>🇬🇧 UK Supermarket & Barcode Database Search</h3>
+        <p class="section-desc">Search Tesco, Sainsbury's, Waitrose, M&S, Asda, or scan barcodes to extract exact macro data.</p>
+        <div class="search-box">
+          <input type="text" id="ukQuery" placeholder="e.g. 'tesco stir fry pepper veggies packet' or barcode digits">
+          <button id="ukSearchBtn" class="btn btn-primary">🔍 Search Product</button>
+        </div>
+        <div id="ukResult" class="uk-result-card"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-card glass">
+      <h3>⚙️ BiteBoard Settings</h3>
+      <form id="settingsForm">
+        <div class="form-group">
+          <label>Daily Calorie Target (kcal)</label>
+          <input type="number" id="setCal" value="2600">
+        </div>
+        <div class="form-group">
+          <label>Daily Protein Target (g)</label>
+          <input type="number" id="setProtein" value="100">
+        </div>
+        <div class="form-group">
+          <label>Daily Fiber Target (g)</label>
+          <input type="number" id="setFiber" value="38">
+        </div>
+        <div class="form-group">
+          <label>Email Recipient</label>
+          <input type="email" id="setEmail" value="Saad2379@gmail.com">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="closeSettingsBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

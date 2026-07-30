@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: biteboard
+  namespace: biteboard
+  labels:
+    app: biteboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: biteboard
+  template:
+    metadata:
+      labels:
+        app: biteboard
+    spec:
+      containers:
+        - name: biteboard
+          image: node:22-alpine
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              mkdir -p /app/db /app/services /app/mcp /app/public /app/data && \
+              cp /config/server.js /app/server.js && \
+              cp /config/database.js /app/db/database.js && \
+              cp /config/nutritionApi.js /app/services/nutritionApi.js && \
+              cp /config/analyzer.js /app/services/analyzer.js && \
+              cp /config/recommender.js /app/services/recommender.js && \
+              cp /config/shoppingList.js /app/services/shoppingList.js && \
+              cp /config/emailService.js /app/services/emailService.js && \
+              cp /config/scheduler.js /app/services/scheduler.js && \
+              cp /config/mcpServer.js /app/mcp/mcpServer.js && \
+              cp /config/index.html /app/public/index.html && \
+              cp /config/styles.css /app/public/styles.css && \
+              cp /config/app.js /app/public/app.js && \
+              cp /config/package.json /app/package.json && \
+              cd /app && \
+              node server.js
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: biteboard-config
+          volumeMounts:
+            - name: biteboard-code-vol
+              mountPath: /config
+            - name: biteboard-storage
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+      volumes:
+        - name: biteboard-code-vol
+          configMap:
+            name: biteboard-code
+        - name: biteboard-storage
+          emptyDir: {}

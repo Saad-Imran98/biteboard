@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: biteboard-config
+  namespace: biteboard
+data:
+  PORT: "3000"
+  DATABASE_PATH: "/app/data/biteboard.db"
+  NODE_ENV: "production"
+  USER_NAME: "Saad Imran"
+  USER_AGE: "27"
+  TARGET_CALORIES: "2600"
+  TARGET_PROTEIN: "100"
+  TARGET_FIBER: "38"
+  EMAIL_RECIPIENT: "Saad2379@gmail.com"
