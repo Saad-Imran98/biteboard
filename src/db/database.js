@@ -13,13 +13,21 @@ let db = null;
 let isNative = false;
 
 try {
-  const Database = require('better-sqlite3');
-  db = new Database(DB_PATH);
-  db.pragma('journal_mode = WAL');
-  db.pragma('foreign_keys = ON');
+  const { DatabaseSync } = require('node:sqlite');
+  db = new DatabaseSync(DB_PATH);
+  db.exec('PRAGMA journal_mode = WAL');
+  db.exec('PRAGMA foreign_keys = ON');
   isNative = true;
-} catch (e) {
-  console.log('[Database] Native better-sqlite3 module unavailable. Operating on JSON File Storage mode.');
+} catch (e1) {
+  try {
+    const Database = require('better-sqlite3');
+    db = new Database(DB_PATH);
+    db.pragma('journal_mode = WAL');
+    db.pragma('foreign_keys = ON');
+    isNative = true;
+  } catch (e2) {
+    console.log('[Database] Native sqlite modules unavailable. Operating on JSON File Storage mode.');
+  }
 }
 
 // JSON Store Fallback File
