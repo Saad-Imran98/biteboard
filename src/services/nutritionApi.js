@@ -88,8 +88,8 @@ async function resolveViaEdamam(mealDescription) {
   const appKey = process.env.EDAMAM_APP_KEY;
   if (!appId || !appKey) return null;
 
-  // Split by comma or " and " to handle multiple items from AI breakdown
-  const items = mealDescription.split(/,|\band\b/i).map(s => s.trim()).filter(s => s.length > 0);
+  // Split by comma, "and", "with", or "plus" to handle multiple items from AI breakdown
+  const items = mealDescription.split(/,|\band\b|\bwith\b|\bplus\b/i).map(s => s.trim()).filter(s => s.length > 0);
 
   let calories = 0, carbs = 0, protein = 0, fat = 0, fiber = 0;
   let parsedAny = false;

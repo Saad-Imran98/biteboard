@@ -205,7 +205,7 @@ async function fetchMeals() {
     if (m.flags?.omega3) flagsHtml.push(`<span class="tag-badge">Omega-3</span>`);
     if (m.flags?.legume) flagsHtml.push(`<span class="tag-badge">Legume</span>`);
 
-    const estTag = m.estimated ? `<span style="font-size:11px; color:#94a3b8;"> (OFF)</span>` : '';
+    const estTag = m.estimated ? `<span style="font-size:11px; color:#94a3b8;"> (est)</span>` : '';
     const calText = m.calories ? `<strong>${m.calories}</strong> kcal${estTag}` : `<span style="color:#ef4444;">--</span>`;
     const macroText = (m.protein || m.carbs || m.fat) ? `${m.protein || 0}g / ${m.carbs || 0}g / ${m.fat || 0}g / ${m.fiber || 0}g` : '--';
 
