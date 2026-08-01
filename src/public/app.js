@@ -217,7 +217,7 @@ async function fetchMeals() {
         <td>${calText}</td>
         <td><small style="color:#cbd5e1;">${macroText}</small></td>
         <td>${flagsHtml.join('') || '<small style="color:#64748b;">Standard</small>'}</td>
-        <td><button onclick="deleteMeal(${m.id})" class="btn btn-secondary" style="padding:4px 8px; font-size:12px;">🗑️</button></td>
+        <td><button onclick="deleteMeal('${m.id}')" class="btn btn-secondary" style="padding:4px 8px; font-size:12px;">🗑️</button></td>
       </tr>
     `;
   }).join('');
