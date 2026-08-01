@@ -18,7 +18,7 @@ function createMcpServer() {
       tools: [
         {
           name: 'add_meal',
-          description: 'Add a new meal to BiteBoard. Automatically fetches Edamam & FatSecret nutritional data if macros are omitted. IMPORTANT: If the user provides a complex or branded combo meal (e.g. "4 piece KFC meal with diet pepsi"), you MUST use your reasoning to break it down into generic, individual ingredients (e.g. "4 fried chicken tenders, 1 diet cola") before passing it into the description argument.',
+          description: 'Add a new meal to BiteBoard. Automatically fetches Edamam & FatSecret nutritional data if macros are omitted. IMPORTANT: If the user provides a complex or branded combo meal (e.g. "4 piece KFC meal with diet pepsi"), you MUST use your reasoning to break it down into generic, individual comma seperated ingredients (e.g. "4 fried chicken tenders, 1 diet cola") before passing it into the description argument.',
           inputSchema: {
             type: 'object',
             properties: {
