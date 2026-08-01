@@ -88,30 +88,32 @@ async function resolveViaEdamam(mealDescription) {
   const appKey = process.env.EDAMAM_APP_KEY;
   if (!appId || !appKey) return null;
 
-  const url = `https://api.edamam.com/api/nutrition-data?app_id=${appId}&app_key=${appKey}&nutrition-type=logging&ingr=${encodeURIComponent(mealDescription)}`;
-  const payload = await fetchJson(url);
-  
-  if (!payload || !payload.ingredients || payload.ingredients.length === 0) {
-    return null; // Could not parse
-  }
+  // Split by comma or " and " to handle multiple items from AI breakdown
+  const items = mealDescription.split(/,|\band\b/i).map(s => s.trim()).filter(s => s.length > 0);
 
-  // Sum up all parsed ingredients
   let calories = 0, carbs = 0, protein = 0, fat = 0, fiber = 0;
   let parsedAny = false;
-  let combinedTags = []; // healthLabels or food categories
+  let combinedTags = [];
 
-  for (const item of payload.ingredients) {
-    if (item.parsed && item.parsed.length > 0) {
-      const parsed = item.parsed[0];
-      const nut = parsed.nutrients || {};
-      
-      parsedAny = true;
-      if (nut.ENERC_KCAL) calories += nut.ENERC_KCAL.quantity;
-      if (nut.CHOCDF) carbs += nut.CHOCDF.quantity;
-      if (nut.PROCNT) protein += nut.PROCNT.quantity;
-      if (nut.FAT) fat += nut.FAT.quantity;
-      if (nut.FIBTG) fiber += nut.FIBTG.quantity;
-      if (parsed.food) combinedTags.push(parsed.food.toLowerCase());
+  for (const itemStr of items) {
+    const url = `https://api.edamam.com/api/nutrition-data?app_id=${appId}&app_key=${appKey}&nutrition-type=logging&ingr=${encodeURIComponent(itemStr)}`;
+    const payload = await fetchJson(url);
+    
+    if (payload && payload.ingredients && payload.ingredients.length > 0) {
+      for (const item of payload.ingredients) {
+        if (item.parsed && item.parsed.length > 0) {
+          const parsed = item.parsed[0];
+          const nut = parsed.nutrients || {};
+          
+          parsedAny = true;
+          if (nut.ENERC_KCAL) calories += nut.ENERC_KCAL.quantity;
+          if (nut.CHOCDF) carbs += nut.CHOCDF.quantity;
+          if (nut.PROCNT) protein += nut.PROCNT.quantity;
+          if (nut.FAT) fat += nut.FAT.quantity;
+          if (nut.FIBTG) fiber += nut.FIBTG.quantity;
+          if (parsed.food) combinedTags.push(parsed.food.toLowerCase());
+        }
+      }
     }
   }
 
