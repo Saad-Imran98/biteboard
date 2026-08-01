@@ -19,8 +19,8 @@ function startCronScheduler() {
 }
 
 async function runWeeklyEmailJob(recipientEmail = null) {
-  const allMeals = db.getAllMeals();
-  const settings = db.getSettings();
+  const allMeals = await db.getAllMeals();
+  const settings = await db.getSettings();
   const recipient = recipientEmail || settings.email_recipient || 'Saad2379@gmail.com';
 
   const stats = analyzeWeekNutrition(allMeals, settings);
@@ -36,7 +36,7 @@ async function runWeeklyEmailJob(recipientEmail = null) {
 
   // Save archived summary to DB
   const today = new Date().toISOString().split('T')[0];
-  db.saveWeeklySummary({
+  await db.saveWeeklySummary({
     week_start: today,
     completeness_score: stats.completeness_score,
     health_grade: stats.health_grade,

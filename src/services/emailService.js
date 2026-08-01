@@ -135,9 +135,41 @@ function buildHtmlReport(meals, stats, userSettings = {}) {
 </html>`;
 }
 
+const nodemailer = require('nodemailer');
+
 async function sendEmailReport(recipient, subject, htmlBody) {
-  console.log(`[Email Service] Weekly nutrition summary email report generated for ${recipient}. Length: ${htmlBody.length} bytes.`);
-  return { success: true, simulated: true, recipient };
+  console.log(`[Email Service] Preparing to send weekly nutrition summary to ${recipient}.`);
+
+  const smtpUser = process.env.SMTP_EMAIL;
+  const smtpPass = process.env.SMTP_PASSWORD;
+
+  if (!smtpUser || !smtpPass) {
+    console.warn('[Email Service] SMTP credentials (SMTP_EMAIL, SMTP_PASSWORD) are missing. Simulating email instead.');
+    console.log(`[Email Service] Simulated email to ${recipient}. Length: ${htmlBody.length} bytes.`);
+    return { success: true, simulated: true, recipient, warning: "Missing SMTP credentials in .env" };
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
+
+  try {
+    const info = await transporter.sendMail({
+      from: `"BiteBoard" <${smtpUser}>`,
+      to: recipient,
+      subject: subject,
+      html: htmlBody,
+    });
+    console.log(`[Email Service] Email sent successfully: ${info.messageId}`);
+    return { success: true, simulated: false, recipient, messageId: info.messageId };
+  } catch (error) {
+    console.error(`[Email Service] Failed to send email to ${recipient}:`, error);
+    throw error;
+  }
 }
 
 module.exports = {
