@@ -577,13 +577,37 @@ input:focus, select:focus {
   /* KPI Cards grid adjustment */
   .kpi-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  
+  .kpi-card {
+    padding: 14px;
+  }
+
+  .kpi-label {
+    font-size: 10px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+
+  .kpi-value {
+    font-size: 24px;
+  }
+  
+  .kpi-value .unit {
+    font-size: 14px;
+  }
+
+  .kpi-sub {
+    font-size: 10px;
+    margin-top: 2px;
   }
 }
 
 @media (max-width: 480px) {
-  .kpi-grid {
-    grid-template-columns: 1fr;
-  }
   .export-btns {
     flex-direction: column;
   }
