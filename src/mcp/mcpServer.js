@@ -40,7 +40,7 @@ function createMcpServer() {
           inputSchema: {
             type: 'object',
             properties: {
-              id: { type: 'number', description: 'Meal ID to update' },
+              id: { type: 'string', description: 'Meal ID to update' },
               date: { type: 'string' },
               meal_type: { type: 'string' },
               description: { type: 'string' },
@@ -59,7 +59,7 @@ function createMcpServer() {
           inputSchema: {
             type: 'object',
             properties: {
-              id: { type: 'number', description: 'Meal ID to delete' },
+              id: { type: 'string', description: 'Meal ID to delete' },
             },
             required: ['id'],
           },
