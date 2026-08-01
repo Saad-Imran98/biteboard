@@ -28,11 +28,15 @@ body {
   font-family: var(--font-body);
   min-height: 100vh;
   padding: 24px;
+
+  overflow-x: hidden;
 }
 
 .app-container {
   max-width: 1200px;
   margin: 0 auto;
+
+  overflow-x: hidden;
 }
 
 .glass {
@@ -491,4 +495,96 @@ input:focus, select:focus {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 20px;
+}
+
+/* =========================================
+   Mobile Responsiveness
+   ========================================= */
+@media (max-width: 768px) {
+  body {
+    padding: 16px 12px;
+  }
+  
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  /* Make header action button more compact */
+  #triggerEmailBtn span:not(:first-child) {
+    display: none;
+  }
+  #triggerEmailBtn::after {
+    content: " Send Weekly Email";
+    font-size: 13px;
+  }
+
+  /* Prevent sideways scrolling of tab nav, use flex wrap or scroll */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+    margin-right: -12px; /* bleed to edge */
+    padding-right: 12px;
+  }
+  .tab-nav::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .tab-btn {
+    flex-shrink: 0;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  
+  /* Fix squished form rows */
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* Prevent iOS zoom by ensuring inputs are 16px */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  
+  /* Fix shopping list header */
+  .shopping-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .export-btns {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .btn {
+    font-size: 13px;
+    padding: 10px 14px;
+    justify-content: center;
+  }
+  
+  /* KPI Cards grid adjustment */
+  .kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .export-btns {
+    flex-direction: column;
+  }
 }
