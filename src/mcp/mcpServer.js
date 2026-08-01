@@ -18,7 +18,7 @@ function createMcpServer() {
       tools: [
         {
           name: 'add_meal',
-          description: 'Add a new meal to BiteBoard. Automatically fetches UK supermarket & Open Food Facts nutritional data if macros are omitted.',
+          description: 'Add a new meal to BiteBoard. Automatically fetches Edamam & FatSecret nutritional data if macros are omitted.',
           inputSchema: {
             type: 'object',
             properties: {
