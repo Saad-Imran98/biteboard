@@ -1,5 +1,5 @@
 const assert = require('assert');
-const { extractGrammage } = require('../src/services/nutritionApi');
+const { extractGrammage, splitMealItems, normalizePortionLanguage } = require('../src/services/nutritionApi');
 const { analyzeWeekNutrition } = require('../src/services/analyzer');
 const { generateMealRecommendations } = require('../src/services/recommender');
 const { generateShoppingList, formatShoppingListMarkdown } = require('../src/services/shoppingList');
@@ -35,6 +35,21 @@ function runTests() {
   assert.strictEqual(extractGrammage('bowl of berries'), 300);
   console.log('✅ Grammage Extraction passed');
 
+  // Test 2b: Portion language — do not split compound dishes on "and"/"with"
+  assert.deepStrictEqual(
+    splitMealItems('small grain and lentil salad, tiny portion of penne pasta'),
+    ['small grain and lentil salad', 'tiny portion of penne pasta']
+  );
+  assert.deepStrictEqual(
+    splitMealItems('1 egg omelette with sourdough toast'),
+    ['1 egg omelette with sourdough toast']
+  );
+  assert.strictEqual(normalizePortionLanguage('half a roast chicken'), '1/2 roast chicken');
+  assert.strictEqual(normalizePortionLanguage('tiny portion of penne pasta'), '1/4 cup penne pasta');
+  assert.strictEqual(normalizePortionLanguage('1 egg omelette'), '1 large egg');
+  assert.strictEqual(normalizePortionLanguage('small grain and lentil salad'), '1 small grain and lentil salad');
+  console.log('✅ Portion language passed');
+
   // Test 3: Nutrition Analyzer
   const summary = analyzeWeekNutrition([mockMeal], { target_calories: '2600', target_protein: '100' });
   assert.strictEqual(summary.logged_days_count, 1);
@@ -59,7 +74,7 @@ function runTests() {
   assert.ok(mcp);
   console.log('✅ MCP Server Initialization passed');
 
-  console.log('🎉 ALL 6 TEST SUITES PASSED CLEANLY!');
+  console.log('🎉 ALL TEST SUITES PASSED CLEANLY!');
 }
 
 try {
